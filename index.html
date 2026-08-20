@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Викторины для 2 класса</title>
+    <!-- Подключаем шрифт для приятного вида -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* ---------- Глобальные стили ---------- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(145deg, #f9f3e8 0%, #ffe9d6 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Quicksand', sans-serif;
+            padding: 20px;
+            margin: 0;
+        }
+
+        .container {
+            max-width: 780px;
+            width: 100%;
+            background: rgba(255, 247, 235, 0.8);
+            backdrop-filter: blur(4px);
+            border-radius: 60px 60px 40px 40px;
+            box-shadow: 0 20px 40px rgba(0, 20, 30, 0.2), 0 8px 16px rgba(0, 0, 0, 0.08);
+            padding: 30px 30px 40px;
+            transition: 0.3s;
+            border: 1px solid #fff6e5;
+        }
+
+        h1, h2 {
+            text-align: center;
+            font-weight: 700;
+            color: #2d4059;
+            letter-spacing: 1px;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 8px;
+            text-shadow: 2px 2px 0 #f3d9c0;
+        }
+
+        .subhead {
+            text-align: center;
+            font-size: 1.1rem;
+            color: #4f5f6e;
+            background: #fcefe1;
+            display: inline-block;
+            padding: 6px 24px;
+            border-radius: 40px;
+            margin: 0 auto 25px;
+            letter-spacing: 0.5px;
+            border: 1px solid #eddbc9;
+        }
+
+        /* ---------- Главная страница (выбор викторины) ---------- */
+        .menu-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 25px;
+            justify-content: center;
+            margin: 35px 0 10px;
+        }
+
+        .quiz-card {
+            background: #ffffffdd;
+            backdrop-filter: blur(2px);
+            padding: 28px 20px 30px;
+            border-radius: 50px;
+            flex: 1 1 200px;
+            min-width: 170px;
+            text-align: center;
+            box-shadow: 0 12px 0 #d4c3b0, 0 8px 20px rgba(0,0,0,0.1);
+            border: 2px solid #f8e3d0;
+            transition: all 0.1s ease;
+            cursor: pointer;
+        }
+
+        .quiz-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 16px 0 #c0ad99, 0 12px 28px rgba(0,0,0,0.15);
+        }
+
+        .quiz-card:active {
+            transform: translateY(6px);
+            box-shadow: 0 6px 0 #b8a28c;
+        }
+
+        .quiz-card .icon {
+            font-size: 3.8rem;
+            display: block;
+            margin-bottom: 8px;
+        }
+
+        .quiz-card h3 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #1f2e3f;
+            margin: 0 0 6px;
+        }
+
+        .quiz-card p {
+            color: #4d5f6e;
+            font-weight: 600;
+            font-size: 0.95rem;
+            margin: 0;
+            background: #ecdccc;
+            display: inline-block;
+            padding: 4px 16px;
+            border-radius: 40px;
+        }
+
+        /* ---------- Стили для викторины (вопросы) ---------- */
+        .quiz-area {
+            display: block;
+            margin-top: 10px;
+        }
+
+        .question-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #e5d5c2;
+            padding: 12px 22px;
+            border-radius: 60px;
+            margin-bottom: 25px;
+            color: #1f2e3f;
+            font-weight: 700;
+            font-size: 1rem;
+            border: 2px solid #d8c3ae;
+        }
+
+        .question-text {
+            background: #fff8f0;
+            padding: 25px 28px;
+            border-radius: 50px;
+            font-size: 1.6rem;
+            font-weight: 600;
+            color: #1d2b39;
+            border: 2px dashed #c9b29b;
+            box-shadow: inset 0 4px 8px rgba(0,0,0,0.02);
+            margin-bottom: 30px;
+            line-height: 1.4;
+            text-align: center;
+        }
+
+        .options-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            margin-bottom: 30px;
+        }
+
+        .option-btn {
+            background: #f3eee9;
+            border: 3px solid #dac9b8;
+            padding: 18px 6px;
+            border-radius: 60px;
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: #1f2e3f;
+            cursor: pointer;
+            transition: all 0.1s ease;
+            box-shadow: 0 6px 0 #c4b09d;
+            text-align: center;
+            letter-spacing: 0.3px;
+            word-break: break-word;
+        }
+
+        .option-btn:hover {
+            background: #fcf3e9;
+            transform: scale(0.97);
+        }
+
+        .option-btn:active {
+            transform: translateY(5px);
+            box-shadow: 0 1px 0 #b39d88;
+        }
+
+        .option-btn.correct {
+            background: #b1d8b7;
+            border-color: #398a4c;
+            box-shadow: 0 4px 0 #2b6e3b;
+        }
+
+        .option-btn.wrong {
+            background: #f7c5c5;
+            border-color: #b34a4a;
+            box-shadow: 0 4px 0 #8f3b3b;
+        }
+
+        .option-btn.disabled-true {
+            pointer-events: none;
+            opacity: 0.6;
+        }
+
+        .feedback-area {
+            background: #f3e5d9;
+            border-radius: 40px;
+            padding: 18px 22px;
+            margin: 12px 0 20px;
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: #1f2e3f;
+            border-left: 8px solid #b7a085;
+            min-height: 70px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .action-row {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            margin-top: 12px;
+        }
+
+        .btn {
+            background: #dac1ac;
+            border: none;
+            font-family: 'Quicksand', sans-serif;
+            font-weight: 700;
+            font-size: 1.2rem;
+            padding: 14px 28px;
+            border-radius: 60px;
+            color: #1d2b39;
+            box-shadow: 0 8px 0 #b09680;
+            cursor: pointer;
+            transition: 0.07s ease;
+            border: 2px solid #efddd0;
+            flex: 1 0 auto;
+            letter-spacing: 0.5px;
+        }
+
+        .btn:active {
+            transform: translateY(6px);
+            box-shadow: 0 2px 0 #a18872;
+        }
+
+        .btn:disabled {
+            opacity: 0.5;
+            transform: translateY(4px);
+            box-shadow: 0 4px 0 #a18872;
+            pointer-events: none;
+        }
+
+        .btn-primary {
+            background: #f6d5b3;
+            box-shadow: 0 8px 0 #cfb094;
+        }
+
+        .btn-secondary {
+            background: #dac1ac;
+        }
+
+        .result-box {
+            text-align: center;
+            background: #fff5e9;
+            border-radius: 80px;
+            padding: 25px;
+            margin: 25px 0 15px;
+            border: 3px solid #e6cdb7;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #1f2e3f;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        .flex-center {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        /* ---------- Адаптив ---------- */
+        @media (max-width: 550px) {
+            .container { padding: 20px; }
+            h1 { font-size: 2rem; }
+            .question-text { font-size: 1.3rem; padding: 20px; }
+            .options-grid { grid-template-columns: 1fr; }
+            .option-btn { font-size: 1.2rem; }
+            .menu-grid { flex-direction: column; align-items: center; }
+            .quiz-card { width: 100%; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container" id="appContainer">
+    <!-- ГЛАВНОЕ МЕНЮ -->
+    <div id="menuPage">
+        <h1>🚀 Викторины</h1>
+        <div style="text-align: center;"><span class="subhead">для 2 класса</span></div>
+        <div class="menu-grid">
+            <div class="quiz-card" id="quizCosmosBtn">
+                <span class="icon">🪐</span>
+                <h3>Космос</h3>
+                <p>звёзды, планеты</p>
+            </div>
+            <div class="quiz-card" id="quizMathBtn">
+                <span class="icon">🔢</span>
+                <h3>Математика</h3>
+                <p>числа, умножение</p>
+            </div>
+        </div>
+        <p style="text-align:center; margin-top: 30px; color:#6d5d4b; font-weight:600;">👆 Нажми на карточку, чтобы начать</p>
+    </div>
+
+    <!-- СТРАНИЦА ВИКТОРИНЫ -->
+    <div id="quizPage" class="hidden">
+        <div class="quiz-area">
+            <div class="question-header">
+                <span id="quizTitle">Космос</span>
+                <span id="questionCounter">1 / 5</span>
+            </div>
+            <div class="question-text" id="questionText">Загрузка...</div>
+            <div class="options-grid" id="optionsContainer"></div>
+            <div class="feedback-area" id="feedbackMessage">💡 Выбери ответ</div>
+            <div class="action-row">
+                <button class="btn btn-secondary" id="resetQuizBtn">🔄 Начать заново</button>
+                <button class="btn btn-primary" id="nextQuestionBtn">➡️ Следующий</button>
+            </div>
+            <div id="resultContainer" class="result-box hidden">
+                🎉 Результат: <span id="resultScore">0</span> / <span id="resultTotal">5</span>
+            </div>
+            <div style="text-align:center; margin-top: 18px;">
+                <button class="btn" id="backToMenuBtn" style="background: #dac1ac; box-shadow:0 8px 0 #b09680;">🏠 В меню</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    (function() {
+        // ---------- ДАННЫЕ ВИКТОРИН ----------
+        const QUIZZES = {
+            cosmos: {
+                title: '🪐 Космос',
+                questions: [
+                    {
+                        question: 'Какая планета самая большая в Солнечной системе?',
+                        options: ['Сатурн', 'Юпитер', 'Нептун', 'Земля'],
+                        correct: 1
+                    },
+                    {
+                        question: 'Что находится в центре нашей Солнечной системы?',
+                        options: ['Луна', 'Солнце', 'Земля', 'Марс'],
+                        correct: 1
+                    },
+                    {
+                        question: 'Какая планета известна как "красная планета"?',
+                        options: ['Венера', 'Юпитер', 'Марс', 'Меркурий'],
+                        correct: 2
+                    },
+                    {
+                        question: 'Сколько планет в Солнечной системе (мы считаем 8)?',
+                        options: ['7', '9', '8', '10'],
+                        correct: 2
+                    },
+                    {
+                        question: 'Как называется спутник Земли?',
+                        options: ['Титан', 'Европа', 'Луна', 'Фобос'],
+                        correct: 2
+                    }
+                ]
+            },
+            math: {
+                title: '🔢 Математика',
+                questions: [
+                    {
+                        question: 'Сколько будет 7 × 8?',
+                        options: ['48', '56', '64', '72'],
+                        correct: 1
+                    },
+                    {
+                        question: 'Какое число является результатом деления 36 на 4?',
+                        options: ['6', '8', '9', '12'],
+                        correct: 2
+                    },
+                    {
+                        question: 'Сколько будет 15 + 27?',
+                        options: ['42', '43', '41', '52'],
+                        correct: 0
+                    },
+                    {
+                        question: 'Какое число меньше всех? 345, 543, 435, 354',
+                        options: ['345', '543', '435', '354'],
+                        correct: 0
+                    },
+                    {
+                        question: 'Сколько углов у квадрата?',
+                        options: ['3', '4', '5', '6'],
+                        correct: 1
+                    }
+                ]
+            }
+        };
+
+        // ---------- СОСТОЯНИЕ ----------
+        let currentQuizId = null;          // 'cosmos' или 'math'
+        let currentQuestions = [];
+        let currentIndex = 0;
+        let score = 0;
+        let isAnswered = false;           // заблокировать кнопки вариантов после ответа
+
+        // DOM-элементы
+        const menuPage = document.getElementById('menuPage');
+        const quizPage = document.getElementById('quizPage');
+        const quizTitle = document.getElementById('quizTitle');
+        const questionCounter = document.getElementById('questionCounter');
+        const questionText = document.getElementById('questionText');
+        const optionsContainer = document.getElementById('optionsContainer');
+        const feedbackMessage = document.getElementById('feedbackMessage');
+        const nextBtn = document.getElementById('nextQuestionBtn');
+        const resetBtn = document.getElementById('resetQuizBtn');
+        const backToMenuBtn = document.getElementById('backToMenuBtn');
+        const resultContainer = document.getElementById('resultContainer');
+        const resultScore = document.getElementById('resultScore');
+        const resultTotal = document.getElementById('resultTotal');
+
+        // Кнопки выбора викторины
+        const cosmosBtn = document.getElementById('quizCosmosBtn');
+        const mathBtn = document.getElementById('quizMathBtn');
+
+        // ---------- ВСПОМОГАТЕЛЬНЫЕ ФУНКЦИИ ----------
+        function showMenu() {
+            menuPage.classList.remove('hidden');
+            quizPage.classList.add('hidden');
+        }
+
+        function showQuiz() {
+            menuPage.classList.add('hidden');
+            quizPage.classList.remove('hidden');
+        }
+
+        // Загрузить викторину по id
+        function loadQuiz(quizId) {
+            const quizData = QUIZZES[quizId];
+            if (!quizData) return;
+
+            currentQuizId = quizId;
+            currentQuestions = quizData.questions.slice(); // копия
+            currentIndex = 0;
+            score = 0;
+            isAnswered = false;
+
+            // сброс результата
+            resultContainer.classList.add('hidden');
+            nextBtn.disabled = false;
+            // обновить заголовок
+            quizTitle.textContent = quizData.title;
+
+            renderQuestion();
+            showQuiz();
+        }
+
+        // Отрисовка текущего вопроса
+        function renderQuestion() {
+            if (!currentQuestions.length) return;
+            const q = currentQuestions[currentIndex];
+            if (!q) return;
+
+            // Счетчик
+            questionCounter.textContent = `${currentIndex + 1} / ${currentQuestions.length}`;
+            questionText.textContent = q.question;
+
+            // Генерируем кнопки вариантов
+            optionsContainer.innerHTML = '';
+            q.options.forEach((option, idx) => {
+                const btn = document.createElement('button');
+                btn.className = 'option-btn';
+                btn.textContent = option;
+                btn.dataset.index = idx;
+                btn.addEventListener('click', onOptionClick);
+                optionsContainer.appendChild(btn);
+            });
+
+            // Сброс класса disabled
+            document.querySelectorAll('.option-btn').forEach(b => b.classList.remove('disabled-true', 'correct', 'wrong'));
+
+            // Сброс фидбека
+            feedbackMessage.textContent = '💡 Выбери ответ';
+            feedbackMessage.style.background = '#f3e5d9';
+            isAnswered = false;
+
+            // Если это последний вопрос, меняем текст кнопки
+            if (currentIndex === currentQuestions.length - 1) {
+                nextBtn.textContent = '🏁 Завершить';
+            } else {
+                nextBtn.textContent = '➡️ Следующий';
+            }
+
+            // Прячем результат, если он был виден
+            resultContainer.classList.add('hidden');
+            // Включаем интерактивность кнопкам
+            document.querySelectorAll('.option-btn').forEach(b => b.classList.remove('disabled-true'));
+        }
+
+        // Обработчик клика по варианту
+        function onOptionClick(e) {
+            if (isAnswered) return; // уже ответили
+            const btn = e.currentTarget;
+            const selectedIdx = parseInt(btn.dataset.index);
+            const q = currentQuestions[currentIndex];
+            const isCorrect = (selectedIdx === q.correct);
+
+            // Блокируем все варианты
+            document.querySelectorAll('.option-btn').forEach(b => {
+                b.classList.add('disabled-true');
+            });
+
+            // Подсветка правильного и неправильного
+            const allBtns = document.querySelectorAll('.option-btn');
+            allBtns.forEach((b, idx) => {
+                if (idx === q.correct) {
+                    b.classList.add('correct');
+                } else if (idx === selectedIdx && !isCorrect) {
+                    b.classList.add('wrong');
+                }
+            });
+
+            // Увеличиваем счет, если правильно
+            if (isCorrect) {
+                score++;
+                feedbackMessage.textContent = '✅ Правильно! Молодец!';
+                feedbackMessage.style.background = '#c8e6c9';
+            } else {
+                feedbackMessage.textContent = `❌ Неправильно. Правильный ответ: ${q.options[q.correct]}`;
+                feedbackMessage.style.background = '#ffcdd2';
+            }
+
+            isAnswered = true;
+        }
+
+        // Переход к следующему вопросу или завершение
+        function goToNext() {
+            if (!isAnswered) {
+                feedbackMessage.textContent = '⚠️ Сначала выбери ответ!';
+                feedbackMessage.style.background = '#ffe0b0';
+                return;
+            }
+
+            // Если это был последний вопрос
+            if (currentIndex === currentQuestions.length - 1) {
+                // Показываем результат
+                resultScore.textContent = score;
+                resultTotal.textContent = currentQuestions.length;
+                resultContainer.classList.remove('hidden');
+                nextBtn.disabled = true;
+                feedbackMessage.textContent = '🎈 Викторина окончена!';
+                feedbackMessage.style.background = '#d4c9b8';
+                // Отключаем клики по опциям (они уже disabled)
+                return;
+            }
+
+            // Иначе идем дальше
+            currentIndex++;
+            renderQuestion();
+        }
+
+        // Сброс викторины (начать заново)
+        function resetQuiz() {
+            if (!currentQuizId) return;
+            // перезагружаем ту же викторину
+            loadQuiz(currentQuizId);
+        }
+
+        // ---------- ПРИВЯЗКА СОБЫТИЙ ----------
+        cosmosBtn.addEventListener('click', function() {
+            loadQuiz('cosmos');
+        });
+
+        mathBtn.addEventListener('click', function() {
+            loadQuiz('math');
+        });
+
+        nextBtn.addEventListener('click', goToNext);
+
+        resetBtn.addEventListener('click', resetQuiz);
+
+        backToMenuBtn.addEventListener('click', function() {
+            showMenu();
+            // сбросить состояние, чтобы не висело
+            currentQuizId = null;
+        });
+
+        // При старте показываем меню (уже видно)
+        // но на всякий случай:
+        showMenu();
+
+        // Небольшой фикс: если случайно нажать на карточку после завершения - всё работает
+        console.log('🌈 Викторины для 2 класса загружены!');
+    })();
+</script>
+
+</body>
+</html>
